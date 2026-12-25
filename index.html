@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7fd6ff">
+  <meta name="description" id="metaDescription" content="Letter Safari is a fun alphabet game for kids. Look at the picture and tap the letter that starts its name!">
+  <title>Letter Safari — Alphabet Game for Kids</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ffd23f'/%3E%3Ctext x='50' y='73' font-size='64' font-family='Arial Rounded MT Bold,Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%2317375e'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scenery" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="hill hill-back"></div>
+    <div class="hill hill-front"></div>
+  </div>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">🦁</span>
+        <div class="brand-text">
+          <h1>Letter Safari</h1>
+          <p data-i18n="brandSubtitle">Tap the letter that starts the picture!</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="star-counter" id="starCounter" role="status" aria-label="0 of 26 stars earned">
+          <span class="star-icon" aria-hidden="true">⭐</span>
+          <span class="star-num" id="starCount">0</span>
+          <span class="star-total" aria-hidden="true">/ 26</span>
+        </div>
+        <button class="sound-btn" id="soundBtn" type="button" aria-label="Turn sound off" title="Sound is on">
+          <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M3.5 9.2v5.6c0 .6.4 1 1 1h2.8l4.5 3.5c.7.5 1.7 0 1.7-.8V5.5c0-.8-1-1.3-1.7-.8L7.3 8.2H4.5c-.6 0-1 .4-1 1z" fill="currentColor"/>
+            <path d="M16 8.6c1.2 1.3 1.2 5.5 0 6.8M18.8 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M3.5 9.2v5.6c0 .6.4 1 1 1h2.8l4.5 3.5c.7.5 1.7 0 1.7-.8V5.5c0-.8-1-1.3-1.7-.8L7.3 8.2H4.5c-.6 0-1 .4-1 1z" fill="currentColor"/>
+            <path d="M16.2 9.2l4.8 5.6M21 9.2l-4.8 5.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="board-wrap">
+      <section class="board" id="board" aria-label="Alphabet board" data-i18n-aria="boardLabel">
+        <section class="stage" id="stage" data-mood="idle" aria-label="Picture puzzle" data-i18n-aria="stageLabel">
+          <div class="stage-doodles" aria-hidden="true">
+            <svg class="doodle-pencil" viewBox="0 0 120 200" focusable="false">
+              <ellipse cx="60" cy="187" rx="34" ry="7" fill="rgba(20,50,80,.13)"/>
+              <rect x="34" y="26" width="52" height="114" rx="10" fill="#ffd23f"/>
+              <rect x="34" y="26" width="16" height="114" rx="8" fill="#ffe873"/>
+              <rect x="70" y="26" width="16" height="114" fill="#f4b21c" opacity=".65"/>
+              <rect x="34" y="10" width="52" height="28" rx="11" fill="#ff7aa2"/>
+              <rect x="34" y="30" width="52" height="9" fill="#c9d3e0"/>
+              <path d="M34 140 H86 L60 182 Z" fill="#f3cf96"/>
+              <path d="M46 158 H74 L60 182 Z" fill="#3b2b20"/>
+              <circle cx="49" cy="84" r="10.5" fill="#ffffff"/>
+              <circle cx="73" cy="84" r="10.5" fill="#ffffff"/>
+              <circle cx="51" cy="85" r="4.6" fill="#26354a"/>
+              <circle cx="71" cy="85" r="4.6" fill="#26354a"/>
+              <circle cx="52.5" cy="83" r="1.6" fill="#ffffff"/>
+              <circle cx="72.5" cy="83" r="1.6" fill="#ffffff"/>
+              <path d="M51 104 Q60 116 71 104" fill="none" stroke="#26354a" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="39" cy="100" r="4.5" fill="#ff9db3" opacity=".75"/>
+              <circle cx="83" cy="100" r="4.5" fill="#ff9db3" opacity=".75"/>
+            </svg>
+            <div class="doodle-paws">
+              <span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span>
+            </div>
+          </div>
+          <div class="stage-content">
+            <div class="picture-wrap" id="pictureWrap">
+              <div class="picture-frame" id="pictureFrame">
+                <div class="picture-inner">
+                  <div class="picture-rays" aria-hidden="true"></div>
+                  <span class="tw tw-1" aria-hidden="true">✦</span>
+                  <span class="tw tw-2" aria-hidden="true">✦</span>
+                  <span class="tw tw-3" aria-hidden="true">★</span>
+                  <div class="picture-art-wrap">
+                    <div class="picture-art" id="pictureArt" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+              <button class="say-btn" id="sayBtn" type="button" aria-label="Hear the word again" title="Hear it again">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M3.5 9.2v5.6c0 .6.4 1 1 1h2.8l4.5 3.5c.7.5 1.7 0 1.7-.8V5.5c0-.8-1-1.3-1.7-.8L7.3 8.2H4.5c-.6 0-1 .4-1 1z" fill="currentColor"/>
+                  <path d="M16 8.6c1.2 1.3 1.2 5.5 0 6.8M18.8 6c2.8 3 2.8 9 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="stage-text">
+              <div class="prompt" id="prompt"></div>
+              <div class="word" id="word" aria-hidden="true"></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="tiles-layer" id="tilesLayer"></div>
+        <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <p class="tip" data-i18n="tip">Tap a letter on the board — or press a letter key on your keyboard!</p>
+  </div>
+
+  <div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="overlay" id="startOverlay" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+    <div class="overlay-card start-card">
+      <div class="mascot-row" aria-hidden="true">
+        <span class="mascot m1">🦁</span>
+        <span class="mascot m2">🐵</span>
+        <span class="mascot m3">🐼</span>
+        <span class="mascot m4">🐸</span>
+        <span class="mascot m5">🦊</span>
+      </div>
+      <h2 class="hero-title" id="startTitle" aria-label="Letter Safari"></h2>
+      <p class="tagline" data-i18n="tagline">Look at the picture, then tap the letter that starts its name!</p>
+      <div class="lang-picker">
+        <span class="lang-label" id="langLabel"><span aria-hidden="true">🌍</span> <span data-i18n="langLabel">Language</span></span>
+        <div class="lang-options" id="langOptions" role="group" aria-labelledby="langLabel">
+          <button class="lang-btn is-active" type="button" data-lang="en" lang="en" aria-pressed="true">
+            <span class="lang-flag" aria-hidden="true">
+              <svg viewBox="0 0 28 20" focusable="false">
+                <rect width="28" height="20" fill="#1f3f95"/>
+                <path d="M0 0L28 20M28 0L0 20" fill="none" stroke="#ffffff" stroke-width="4"/>
+                <path d="M0 0L28 20M28 0L0 20" fill="none" stroke="#d2263a" stroke-width="1.6"/>
+                <path d="M14 0V20M0 10H28" fill="none" stroke="#ffffff" stroke-width="7"/>
+                <path d="M14 0V20M0 10H28" fill="none" stroke="#d2263a" stroke-width="4"/>
+              </svg>
+            </span><span>English</span>
+          </button>
+          <button class="lang-btn" type="button" data-lang="de" lang="de" aria-pressed="false">
+            <span class="lang-flag" aria-hidden="true">
+              <svg viewBox="0 0 28 20" focusable="false">
+                <rect width="28" height="20" fill="#151515"/>
+                <rect y="6.2" width="28" height="7.6" fill="#dd0000"/>
+                <rect y="13" width="28" height="7" fill="#ffce00"/>
+              </svg>
+            </span><span>Deutsch</span>
+          </button>
+        </div>
+      </div>
+      <div class="how-row">
+        <div class="how">
+          <span class="how-icon" aria-hidden="true">👀</span>
+          <b data-i18n="howLookTitle">Look</b>
+          <small data-i18n="howLookSub">at the picture</small>
+        </div>
+        <div class="how">
+          <span class="how-icon" aria-hidden="true">👆</span>
+          <b data-i18n="howTapTitle">Tap</b>
+          <small data-i18n="howTapSub">the first letter</small>
+        </div>
+        <div class="how">
+          <span class="how-icon" aria-hidden="true">⭐</span>
+          <b data-i18n="howCollectTitle">Collect</b>
+          <small data-i18n="howCollectSub">all 26 stars</small>
+        </div>
+      </div>
+      <button class="big-btn" id="playBtn" type="button">
+        <span class="big-btn-icon" aria-hidden="true">▶</span>
+        <span data-i18n="playBtn">Let's Play!</span>
+      </button>
+      <p class="sound-hint" id="soundHint"><span aria-hidden="true">🔊</span> Turn up your sound for cheerful chimes and a friendly voice.</p>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="winOverlay" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+    <div class="overlay-card win-card">
+      <div class="trophy" aria-hidden="true">🏆</div>
+      <h2 id="winTitle" data-i18n="winTitle">You did it!</h2>
+      <p class="win-text" data-i18n-html="winText">You matched all <strong>26</strong> letters. What a superstar!</p>
+      <div class="win-stars" aria-hidden="true">⭐⭐⭐</div>
+      <button class="big-btn" id="againBtn" type="button">
+        <span class="big-btn-icon" aria-hidden="true">↻</span>
+        <span data-i18n="againBtn">Play Again</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="game.js" defer></script>
+</body>
+</html>
